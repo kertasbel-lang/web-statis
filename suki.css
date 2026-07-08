@@ -1,0 +1,161 @@
+* {
+    text-decoration: none; /* Menghilangkan garis bawah bawaan pada semua link (tag <a>) */
+    margin: 0px; /* Menghilangkan jarak luar bawaan dari semua elemen browser */
+    padding: 0px; /* Menghilangkan jarak dalam bawaan dari semua elemen browser */
+    box-sizing: border-box; /* Membuat ukuran elemen (lebar/tinggi) sudah termasuk padding dan border agar tidak melar */
+}
+
+html {
+    scroll-behavior: smooth; /* Memberikan efek animasi gulir (scroll) yang halus saat link navigasi diklik */
+    scroll-padding-top: 100px; /* Jarak scroll agar kepala section tidak tertutup menu */
+}
+
+body {
+    font-family: "Open Sans", sans-serif; /* Mengatur jenis font utama untuk seluruh halaman web */
+    background-color: #ffffff; /* Mengatur warna latar belakang seluruh halaman menjadi putih */
+}
+
+.wrapper {
+    width: 1100px; /* Mengunci lebar konten maksimal sebesar 1100 piksel */
+    margin: auto; /* Mengatur posisi wrapper agar berada tepat di tengah-tengah layar secara horizontal */
+    position: relative; /* Menentukan acuan posisi koordinat untuk elemen anak yang menggunakan posisi absolute */
+}
+
+/* --- NAVIGASI --- */
+nav {
+    width: 100%; /* Membuat lebar menu navigasi memenuhi seluruh lebar layar (100%) */
+    background: #ffffff; /* Mengatur warna latar belakang menu navigasi menjadi putih */
+    position: sticky; /* Membuat menu tetap melayang di atas saat halaman di-scroll ke bawah */
+    top: 0; /* Menahan posisi menu tepat di batas paling atas layar saat melayang */
+    z-index: 1000; /* Mengatur urutan tumpukan agar menu selalu berada di lapisan paling depan dibanding konten lain */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Memberikan efek bayangan tipis di bawah menu navigasi */
+}
+
+nav .wrapper {
+    display: flex; /* Mengaktifkan mode Flexbox untuk menyusun logo dan menu secara horizontal */
+    justify-content: space-between; /* Memberi jarak maksimal agar logo di ujung kiri dan menu di ujung kanan */
+    align-items: center; /* Mengatur posisi logo dan menu agar rata tengah secara vertikal */
+    padding: 20px 0px; /* Memberikan jarak atas dan bawah sebesar 20px di dalam navigasi */
+}
+
+.logo a {
+    font-size: 35px; /* Mengatur ukuran teks logo menjadi besar (35px) */
+    font-weight: bold; /* Membuat teks logo menjadi tebal */
+    font-family: courier, monospace; /* Mengubah jenis font logo menjadi gaya tulisan mesin ketik */
+    color: #293681; /* Mengubah warna teks logo menjadi biru tua */
+}
+
+nav ul {
+    list-style-type: none; /* Menghilangkan tanda titik (bullet points) pada daftar menu */
+    display: flex; /* Menyusun daftar menu agar berjejer ke samping (horizontal) */
+    align-items: center; /* Mengatur posisi vertikal item menu agar sejajar di tengah */
+}
+
+nav ul li a {
+    color: black; /* Mengatur warna default teks menu menjadi hitam */
+    font-weight: bold; /* Membuat teks menu menjadi tebal */
+    padding: 0px 16px; /* Memberikan jarak horizontal 16px antar pilihan menu agar tidak berdempetan */
+    transition: 0.3s; /* Memberikan jeda waktu 0.3 detik agar perubahan warna saat di-hover terlihat halus */
+}
+
+nav ul li a:hover {
+    color: #4274D9; /* Mengubah warna teks menu menjadi biru muda saat kursor diarahkan ke atasnya */
+}
+
+/* --- SECTION STRUKTUR --- */
+section {
+    padding: 60px 0px; /* Memberikan jarak vertikal (atas-bawah) sebesar 60px antar section */
+    display: flex; /* Mengaktifkan Flexbox untuk membagi area gambar dan teks secara berdampingan */
+    align-items: center; /* Menyejajarkan posisi vertikal gambar dan teks agar rata tengah */
+    gap: 60px; /* Jarak proporsional antara gambar dan teks */
+}
+
+/* Pengaturan Semua Gambar Tempat Wisata */
+section img {
+    width: 50%; /* Membatasi lebar gambar agar memakan setengah (50%) dari total lebar section */
+    height: 380px; /* Mengunci tinggi seragam */
+    object-fit: cover; /* Menjaga gambar proporsional (tidak gepeng/lebar) */
+    border-radius: 15px; /* Membuat sudut-sudut gambar menjadi melengkung/tumpul */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08); /* Efek bayangan lembut di gambar */
+}
+
+.kolom {
+    width: 50%; /* Membatasi lebar kolom teks agar memakan setengah (50%) dari total lebar section */
+}
+
+.kolom-penuh {
+    width: 100%; /* Membuat lebar kolom teks memenuhi satu halaman penuh (100%) */
+    text-align: center; /* Mengatur semua teks di dalam kolom ini agar berada di tengah (center) */
+    padding: 40px 0; /* Memberikan jarak atas dan bawah sebesar 40px di dalam kolom penuh */
+}
+
+.konten-wisata {
+    display: flex; /* Menyusun elemen di dalamnya (gambar dan teks) menggunakan Flexbox default (kiri ke kanan) */
+    align-items: center; /* Mengatur elemen di dalamnya agar rata tengah secara vertikal */
+}
+
+/* Membuat posisi tata letak selang-seling kiri dan kanan */
+.konten-wisata-reverse {
+    display: flex; /* Mengaktifkan Flexbox pada kontainer ini */
+    align-items: center; /* Mengatur elemen di dalamnya agar rata tengah secara vertikal */
+    flex-direction: row-reverse; /* Membalik urutan elemen: gambar pindah ke kanan dan teks pindah ke kiri */
+}
+
+.kolom .deskripsi {
+    font-size: 15px; /* Mengatur ukuran teks deskripsi kecil/kategori */
+    font-weight: bold; /* Membuat teks deskripsi kecil menjadi tebal */
+    font-family: "Comic Sans MS", cursive; /* Mengubah font teks deskripsi menjadi bergaya santai/komik */
+    color: #293681; /* Mengatur warna teks deskripsi kecil menjadi biru tua */
+    margin-bottom: 15px; /* Memberikan jarak pembatas bawah sebesar 15px sebelum judul/konten selanjutnya */
+}
+
+h2 {
+    font-family: "Comic Sans MS", cursive; /* Mengubah font judul (h2) menjadi bergaya santai/komik */
+    font-weight: 800; /* Membuat ketebalan font judul sangat tebal (ekstra bold) */
+    font-size: 32px; /* Mengatur ukuran teks judul menjadi cukup besar (32px) */
+    margin-bottom: 25px; /* Memberikan jarak pembatas bawah sebesar 25px sebelum masuk ke paragraf */
+    color: #293681; /* Mengatur warna teks judul menjadi biru tua */
+    line-height: 42px; /* Mengatur jarak antar baris teks judul agar tidak saling menempel jika judulnya panjang */
+}
+
+.kolom p, .kolom-penuh p {
+    color: #555; /* Mengubah warna teks paragraf menjadi abu-abu gelap agar lebih nyaman dibaca */
+    line-height: 28px; /* Memberikan jarak baca yang nyaman */
+    margin-bottom: 18px; /* Memberikan jarak antar paragraf sebesar 18px */
+    font-size: 16px; /* Mengatur ukuran teks paragraf standar (16px) */
+    text-align: justify; /* Rata kanan-kiri agar teks terlihat rapi layaknya artikel media besar */
+}
+
+.pembatas {
+    border: 0; /* Menghilangkan garis border bawaan dari tag <hr> */
+    height: 1px; /* Menentukan ketebalan garis pembatas sebesar 1 piksel */
+    background: #e2e8f0; /* Memberikan warna abu-abu terang pada garis pembatas */
+    margin: 20px 0; /* Memberikan jarak atas dan bawah sebesar 20px pada garis pembatas */
+}
+
+/* --- TOMBOL --- */
+a.tbl-biru, a.tbl-abu {
+    border-radius: 20px; /* Membuat sudut-sudut tombol menjadi bulat (oval) */
+    padding: 12px 25px; /* Mengatur jarak dalam tombol (12px atas-bawah, 25px kiri-kanan) */
+    color: #ffffff; /* Mengatur warna teks di dalam tombol menjadi putih */
+    cursor: pointer; /* Mengubah ikon kursor menjadi bentuk tangan saat diarahkan ke tombol */
+    font-weight: bold; /* Membuat teks di dalam tombol menjadi tebal */
+    display: inline-block; /* Membuat elemen link bertingkah seperti kotak (bisa diberi padding) tanpa merusak struktur teks */
+    transition: 0.3s; /* Memberikan jeda animasi 0.3 detik saat tombol di-hover */
+}
+
+a.tbl-biru {
+    background: #4274D9; /* Mengatur warna latar belakang tombol biru menjadi biru terang */
+}
+
+a.tbl-biru:hover {
+    background: #293681; /* Mengubah latar belakang tombol biru menjadi biru tua saat di-hover */
+}
+
+a.tbl-abu {
+    background: #8e94a1; /* Mengatur warna latar belakang tombol abu menjadi abu-abu */
+}
+
+a.tbl-abu:hover {
+    background: #5a5f6a; /* Mengubah latar belakang tombol abu menjadi abu-abu tua saat di-hover */
+}
